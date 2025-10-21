@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>The Brand House </title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #111111;
+      --muted: #555555;
+      --accent: #111111;
+      --border: #e0e0e0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Poppins, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      scroll-behavior: smooth;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 6%;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 1000;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 500;
+      position: relative;
+    }
+
+    nav a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--text);
+      transition: .3s;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .cta {
+      padding: 10px 18px;
+      background: var(--text);
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: .3s;
+      white-space: nowrap;
+    }
+
+    .cta:hover {
+      opacity: 0.8;
+    }
+
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 6%;
+      flex-wrap: wrap;
+      min-height: 80vh;
+      text-align: left;
+    }
+
+    .hero-text {
+      flex: 1 1 300px;
+      max-width: 550px;
+    }
+
+    .hero-text h1 {
+      font-size: 48px;
+      line-height: 1.1;
+      margin-bottom: 18px;
+    }
+
+    .hero-text p {
+      color: var(--muted);
+      margin-bottom: 30px;
+      font-size: 16px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-img {
+      flex: 1 1 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 40px;
+    }
+
+    .hero-img img {
+      width: 100%;
+      max-width: 400px;
+      height: auto;
+      filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+      100% { transform: translateY(0); }
+    }
+
+    section {
+      padding: 50px 6%;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 40px;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      text-align: center;
+      padding: 18px;
+      transition: .3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .product-card img {
+      width: 100%;
+      height: auto;
+      margin-bottom: 12px;
+      border-radius: 8px;
+    }
+
+    .product-card h3 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .product-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+
+    .product-card .price {
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .product-actions {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .buy-btn, .cart-btn {
+      padding: 8px 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      transition: .3s;
+    }
+
+    .buy-btn {
+      background: var(--text);
+      color: #fff;
+    }
+
+    .cart-btn {
+      background: #f5f5f5;
+      color: var(--text);
+    }
+
+    .buy-btn:hover, .cart-btn:hover {
+      opacity: 0.85;
+    }
+
+    .about {
+      max-width: 700px;
+      margin: 0 auto;
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 15px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 25px 6%;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .hero-text h1 {
+        font-size: 36px;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      nav {
+        width: 100%;
+        justify-content: center;
+        margin-top: 10px;
+      }
+
+      header {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+
+      .hero-img img {
+        max-width: 300px;
+      }
+
+      .section-title {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">THE BRAND HOUSE</div>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#shop"><button class="cta">Shop Now</button></a>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <h1>Timeless. Minimal. Quality.</h1>
+      <p>Welcome to The Brand House — where style meets simplicity. We craft everyday essentials with clean design and premium fabrics for the modern wardrobe.</p>
+      <div class="hero-buttons">
+        <a href="#shop"><button class="cta">Explore Collection</button></a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img src="Gemini_Generated_Image_v2p5ghv2p5ghv2p5.png" alt="3D logo">
+    </div>
+  </section>
+
+  <section id="shop">
+    <h2 class="section-title">Featured Products</h2>
+    <div class="products">
+      <div class="product-card">
+        <img src="Gemini_Generated_Image_n07n13n07n13n07n.png" alt="Tee">
+        <h3>Classic Tee</h3>
+        <p>Soft cotton comfort</p>
+        <div class="price">₹999</div>
+        <div class="product-actions">
+          <button class="buy-btn">Buy Now</button>
+          <button class="cart-btn">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="Gemini_Generated_Image_w5f5fxw5f5fxw5f5.png" alt="Hoodie">
+        <h3>Urban shirt</h3>
+        <p>Minimal design</p>
+        <div class="price">₹1,899</div>
+        <div class="product-actions">
+          <button class="buy-btn">Buy Now</button>
+          <button class="cart-btn">Add to Cart</button>
+        </div>
+      </div>
+      <div class="product-card">
+        <img src="Gemini_Generated_Image_10fuxe10fuxe10fu.png" alt="Polo">
+        <h3>Essential Polo</h3>
+        <p>Smart-casual staple</p>
+        <div class="price">₹1,499</div>
+        <div class="product-actions">
+          <button class="buy-btn">Buy Now</button>
+          <button class="cart-btn">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2 class="section-title">About Us</h2>
+    <p class="about">At The Brand House, we believe in a balance between comfort, craftsmanship, and conscious design. Our mission is to create timeless apparel that complements your lifestyle while keeping sustainability in focus.</p>
+  </section>
+
+  <footer>
+    © 2025 The Brand House. All Rights Reserved.
+  </footer>
+</body>
+</html>
